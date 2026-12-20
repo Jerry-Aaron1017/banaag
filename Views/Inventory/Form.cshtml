@@ -1,0 +1,11 @@
+@model InventoryFormViewModel
+@{ ViewData["Title"] = Model.Id.HasValue ? "Edit inventory item" : "Add inventory item"; var editing = Model.Id.HasValue; }
+<div class="page-heading"><div><p class="eyebrow">SUPPLIES & STOCK</p><h1>@ViewData["Title"]</h1></div><a asp-action="Index" class="btn btn-light">Back to inventory</a></div>
+<form asp-action="@(editing ? "Edit" : "Create")" asp-route-id="@Model.Id" method="post" class="panel form-panel"><div asp-validation-summary="ModelOnly" class="validation-summary"></div><input asp-for="Id" type="hidden" /><div class="form-grid">
+<div><label asp-for="Name"></label><input asp-for="Name" class="form-control" /><span asp-validation-for="Name" class="field-error"></span></div><div><label asp-for="CategoryName"></label><input asp-for="CategoryName" class="form-control" /><span asp-validation-for="CategoryName" class="field-error"></span></div>
+<div><label asp-for="SupplierName"></label><input asp-for="SupplierName" class="form-control" /><span asp-validation-for="SupplierName" class="field-error"></span></div><div><label asp-for="UnitPrice"></label><input asp-for="UnitPrice" class="form-control" /><span asp-validation-for="UnitPrice" class="field-error"></span></div>
+<div><label asp-for="ReorderThreshold"></label><input asp-for="ReorderThreshold" class="form-control" /><span asp-validation-for="ReorderThreshold" class="field-error"></span></div>
+@if (!editing) { <div><label asp-for="InitialStock"></label><input asp-for="InitialStock" class="form-control" /><span asp-validation-for="InitialStock" class="field-error"></span></div> }
+<div class="span-2"><label asp-for="Description"></label><textarea asp-for="Description" class="form-control" rows="3"></textarea><span asp-validation-for="Description" class="field-error"></span></div>
+</div><p class="form-hint">Categories and suppliers are reused case-insensitively or created on save. Stock changes after setup must be recorded with Adjust.</p><div class="form-actions"><button class="btn btn-primary">Save item</button><a asp-action="Index" class="btn btn-light">Cancel</a></div></form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

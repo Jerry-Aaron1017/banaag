@@ -1,0 +1,200 @@
+erDiagram
+	Accounts {
+		string Id PK
+		string UserName
+		string NormalizedUserName UK
+		string Email
+		string PasswordHash
+		string FirstName
+		string LastName
+		bool LockoutEnabled
+		int AccessFailedCount
+	}
+	AspNetRoles {
+		string Id PK
+		string Name
+		string NormalizedName UK
+	}
+	AspNetUserRoles {
+		string UserId PK, FK
+		string RoleId PK, FK
+	}
+	AspNetUserClaims {
+		int Id PK
+		string UserId FK
+		string ClaimType
+		string ClaimValue
+	}
+	AspNetRoleClaims {
+		int Id PK
+		string RoleId FK
+		string ClaimType
+		string ClaimValue
+	}
+	AspNetUserLogins {
+		string LoginProvider PK
+		string ProviderKey PK
+		string UserId FK
+	}
+	AspNetUserTokens {
+		string UserId PK, FK
+		string LoginProvider PK
+		string Name PK
+		string Value
+	}
+	Students {
+		int Id PK
+		string StudentNumber UK
+		string FirstName
+		string MiddleName
+		string LastName
+		string Program
+		string PhoneNumber
+		date DateOfBirth
+		string Gender
+		decimal HeightCm
+		decimal WeightKg
+		string BloodType
+		string GuardianName
+		string GuardianContact
+		string BloodPressure
+		string Address
+		string CurrentMedications
+		string Allergies
+		bool SmokesCigarettes
+		int SticksPerDay
+		int YearsSmoked
+		bool DrinksAlcohol
+		string AlcoholFrequency
+		int MenstrualStartAge
+		bool PeriodsRegular
+		string IrregularFrequency
+		int PeriodDurationDays
+		int PregnanciesCount
+		int LiveChildrenCount
+		date LastDoctorExamDate
+		string PhysicianName
+		string PrimaryPhysicianName
+		string PrimaryPhysicianContact
+		datetime CreatedAt
+		datetime ArchivedAt
+	}
+	MedicalHistories {
+		int Id PK
+		int StudentEhrId FK
+		string Condition
+		date DiagnosedAt
+	}
+	FamilyHistories {
+		int Id PK
+		int StudentEhrId FK
+		string RelativeType
+		string Condition
+	}
+	Hospitalizations {
+		int Id PK
+		int StudentEhrId FK
+		string Reason
+		int Year
+		string Hospital
+	}
+	Operations {
+		int Id PK
+		int StudentEhrId FK
+		string Operation
+		int Year
+		string Hospital
+	}
+	OutpatientRecords {
+		int Id PK
+		int StudentEhrId FK
+		string StudentNumberSnapshot
+		string PatientName
+		date VisitAt
+		string Description
+		string Diagnosis
+		string Medication
+		datetime CreatedAt
+		datetime ArchivedAt
+	}
+	EmergencyPlans {
+		int Id PK
+		int StudentEhrId FK, UK
+		string EmergencyContact
+		string ContactPhone
+		string Description
+		string InitialAssessment
+		string ResponseInstructions
+		datetime UpdatedAt
+	}
+	Categories {
+		int Id PK
+		string Name UK
+	}
+	Suppliers {
+		int Id PK
+		string Name UK
+		string Contact
+		string Email
+		string Address
+	}
+	InventoryItems {
+		int Id PK
+		string Name UK
+		string Description
+		int ReorderThreshold
+		decimal UnitPrice
+		int CategoryId FK
+		int SupplierId FK
+		datetime CreatedAt
+		datetime ArchivedAt
+	}
+	StockMovements {
+		int Id PK
+		int InventoryItemId FK
+		int QuantityChange
+		string Reason
+		string Notes
+		datetime LoggedAt
+	}
+	CalendarEvents {
+		int Id PK
+		string Title
+		string Description
+		string Location
+		datetime StartAt
+		datetime EndAt
+		string Status
+		datetime RemindAt
+		datetime CreatedAt
+		datetime UpdatedAt
+	}
+	AuditLogs {
+		int Id PK
+		string ActorId
+		string ActorName
+		string Action
+		string EntityName
+		string RecordId
+		datetime OccurredAt
+	}
+
+	Accounts ||--o{ AspNetUserRoles : assigned
+	AspNetRoles ||--o{ AspNetUserRoles : includes
+	Accounts ||--o{ AspNetUserClaims : has
+	AspNetRoles ||--o{ AspNetRoleClaims : has
+	Accounts ||--o{ AspNetUserLogins : uses
+	Accounts ||--o{ AspNetUserTokens : owns
+	Students ||--o{ MedicalHistories : records
+	Students ||--o{ FamilyHistories : records
+	Students ||--o{ Hospitalizations : records
+	Students ||--o{ Operations : records
+	Students o|--o{ OutpatientRecords : linked_visits
+	Students ||--o| EmergencyPlans : has
+	Categories o|--o{ InventoryItems : classifies
+	Suppliers o|--o{ InventoryItems : supplies
+	InventoryItems ||--o{ StockMovements : ledger
+
+%% Stock on hand is SUM(StockMovements.QuantityChange); it is deliberately not duplicated on InventoryItems.
+%% OutpatientRecords can be unlinked; StudentNumberSnapshot is a historical value, not a foreign key.
+%% AuditLogs retain actor/entity/action metadata only and intentionally have no FK to Accounts.

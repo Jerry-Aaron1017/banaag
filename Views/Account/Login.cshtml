@@ -1,0 +1,15 @@
+@model LoginViewModel
+@{ ViewData["Title"] = "Staff sign in"; }
+<div class="auth-card">
+    <p class="eyebrow">BANAAG CLINIC</p><h1>Staff sign in</h1>
+    <p>Sign in to access clinic records and operations.</p>
+    <form asp-action="Login" method="post">
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+        <input asp-for="ReturnUrl" type="hidden" />
+        <div class="mb-3"><label asp-for="UserName"></label><input asp-for="UserName" class="form-control" autocomplete="username" autofocus /><span asp-validation-for="UserName" class="field-error"></span></div>
+        <div class="mb-3"><label asp-for="Password"></label><input asp-for="Password" class="form-control" autocomplete="current-password" /><span asp-validation-for="Password" class="field-error"></span></div>
+        <div class="form-check mb-3"><input asp-for="RememberMe" class="form-check-input" /><label asp-for="RememberMe" class="form-check-label"></label></div>
+        <button class="btn btn-primary w-100" type="submit">Sign in</button>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

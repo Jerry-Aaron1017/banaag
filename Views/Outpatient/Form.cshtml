@@ -1,0 +1,13 @@
+@model OutpatientFormViewModel
+@{ ViewData["Title"] = Model.Id.HasValue ? "Edit outpatient visit" : "Record outpatient visit"; var editing = Model.Id.HasValue; }
+<div class="page-heading"><div><p class="eyebrow">PATIENT CARE</p><h1>@ViewData["Title"]</h1></div><a asp-action="Index" class="btn btn-light">Back to visits</a></div>
+<form asp-action="@(editing ? "Edit" : "Create")" asp-route-id="@Model.Id" method="post" class="panel form-panel"><div asp-validation-summary="ModelOnly" class="validation-summary"></div><input asp-for="Id" type="hidden" />
+<div class="form-grid"><div class="span-2"><label asp-for="StudentEhrId"></label><select asp-for="StudentEhrId" asp-items="Model.Students" class="form-select" id="student-select"></select><span class="form-hint">Select the exact student number to link this visit. Name matching is deliberately not used.</span><span asp-validation-for="StudentEhrId" class="field-error"></span></div>
+<div><label asp-for="PatientName"></label><input asp-for="PatientName" class="form-control" /><span class="form-hint">Required only for unlinked patients.</span><span asp-validation-for="PatientName" class="field-error"></span></div>
+<div><label asp-for="StudentNumber"></label><input asp-for="StudentNumber" class="form-control" /><span class="form-hint">When linked, the number is read from the student record.</span></div>
+<div><label asp-for="VisitAt"></label><input asp-for="VisitAt" class="form-control" /><span asp-validation-for="VisitAt" class="field-error"></span></div>
+<div><label asp-for="Diagnosis"></label><input asp-for="Diagnosis" class="form-control" /><span asp-validation-for="Diagnosis" class="field-error"></span></div>
+<div class="span-2"><label asp-for="Description"></label><textarea asp-for="Description" class="form-control" rows="4"></textarea><span asp-validation-for="Description" class="field-error"></span></div>
+<div class="span-2"><label asp-for="Medication"></label><textarea asp-for="Medication" class="form-control" rows="3"></textarea><span asp-validation-for="Medication" class="field-error"></span></div></div>
+<div class="form-actions"><button class="btn btn-primary">Save visit</button><a asp-action="Index" class="btn btn-light">Cancel</a></div></form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,8 @@
+@model IEnumerable<StudentEhr>
+@{ ViewData["Title"] = "Student health records"; }
+<div class="page-heading"><div><p class="eyebrow">HEALTH RECORDS</p><h1>Student health records</h1><p class="text-muted">Search by student number, name, or program.</p></div><a asp-action="Create" class="btn btn-primary">Add student record</a></div>
+<form method="get" class="search-bar"><input name="q" value="@ViewBag.Query" class="form-control" placeholder="Student number, name, program" /><button class="btn btn-outline-primary">Search</button>@if (ViewBag.Query is not null) { <a asp-action="Index" class="btn btn-light">Clear</a> }</form>
+<div class="panel table-responsive"><table class="table align-middle"><thead><tr><th>Student no.</th><th>Name</th><th>Program</th><th>Contact</th><th></th></tr></thead><tbody>
+@foreach (var student in Model) { <tr><td class="mono">@student.StudentNumber</td><td>@student.FullName</td><td>@student.Program</td><td>@student.PhoneNumber</td><td class="text-end"><a asp-action="Details" asp-route-id="@student.Id" class="btn btn-sm btn-outline-primary">Open</a></td></tr> }
+@if (!Model.Any()) { <tr><td colspan="5" class="empty-state">No active student records found.</td></tr> }
+</tbody></table></div>

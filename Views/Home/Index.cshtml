@@ -1,0 +1,26 @@
+﻿@model DashboardViewModel
+@{ ViewData["Title"] = "Clinic dashboard"; }
+<div class="page-heading"><div><p class="eyebrow">CLINIC OVERVIEW</p><h1>Good day, @User.Identity?.Name</h1><p class="text-muted">A quick view of today's clinic activity.</p></div><a asp-controller="Calendar" asp-action="Create" class="btn btn-primary">Add calendar task</a></div>
+<div class="stats-grid">
+    <a class="stat-card" asp-controller="Students" asp-action="Index"><span>Active student records</span><strong>@Model.ActiveStudents</strong></a>
+    <a class="stat-card" asp-controller="Outpatient" asp-action="Index"><span>Visits today</span><strong>@Model.VisitsToday</strong></a>
+    <a class="stat-card" asp-controller="Inventory" asp-action="Index"><span>Low or out of stock</span><strong>@Model.LowStockItems</strong></a>
+    <a class="stat-card" asp-controller="Calendar" asp-action="Index"><span>Upcoming tasks</span><strong>@Model.UpcomingEvents</strong></a>
+</div>
+<div class="module-grid">
+    <a asp-controller="Students" asp-action="Index" class="module-card"><span class="module-icon">01</span><h2>Student health records</h2><p>Search, register, update, and archive student EHRs.</p></a>
+    <a asp-controller="Outpatient" asp-action="Index" class="module-card"><span class="module-icon">02</span><h2>Outpatient visits</h2><p>Record visits and link patients to the correct student number.</p></a>
+    <a asp-controller="EmergencyPlans" asp-action="Index" class="module-card"><span class="module-icon">03</span><h2>Emergency plans</h2><p>Find plans by student number or review the full list.</p></a>
+    <a asp-controller="Inventory" asp-action="Index" class="module-card"><span class="module-icon">04</span><h2>Clinic inventory</h2><p>Track stock levels, vendors, reorder thresholds, and adjustments.</p></a>
+    <a asp-controller="Calendar" asp-action="Index" class="module-card"><span class="module-icon">05</span><h2>Calendar & tasks</h2><p>Plan clinic activities and keep their statuses current.</p></a>
+</div>
+<div class="dashboard-columns">
+    <section class="panel"><div class="panel-heading"><h2>Recent visits</h2><a asp-controller="Outpatient" asp-action="Index">View all</a></div>
+        @if (Model.Visits.Count == 0) { <p class="empty-state">No outpatient records yet.</p> }
+        else { <div class="table-responsive"><table class="table align-middle"><thead><tr><th>Patient</th><th>Date</th><th>Diagnosis</th></tr></thead><tbody>@foreach (var visit in Model.Visits) { <tr><td>@(visit.Student?.FullName ?? visit.PatientName)</td><td>@visit.VisitAt.ToString("MMM d, yyyy")</td><td>@(string.IsNullOrWhiteSpace(visit.Diagnosis) ? "—" : visit.Diagnosis)</td></tr> }</tbody></table></div> }
+    </section>
+    <section class="panel"><div class="panel-heading"><h2>Upcoming calendar</h2><a asp-controller="Calendar" asp-action="Index">View calendar</a></div>
+        @if (Model.Events.Count == 0) { <p class="empty-state">No upcoming tasks.</p> }
+        else { @foreach (var item in Model.Events) { <div class="event-row"><time>@item.StartAt.ToString("MMM d · h:mm tt")</time><strong>@item.Title</strong><span>@item.Status</span></div> } }
+    </section>
+</div>

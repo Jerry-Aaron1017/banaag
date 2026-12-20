@@ -1,0 +1,8 @@
+@model StockAdjustmentViewModel
+@{ ViewData["Title"] = "Adjust stock"; }
+<div class="page-heading"><div><p class="eyebrow">STOCK MOVEMENT</p><h1>Adjust @Model.ItemName</h1><p class="text-muted">Current stock: <strong>@Model.CurrentQuantity</strong></p></div><a asp-action="Index" class="btn btn-light">Back to inventory</a></div>
+<form asp-action="Adjust" method="post" class="panel form-panel narrow-panel"><div asp-validation-summary="ModelOnly" class="validation-summary"></div><input asp-for="ItemId" type="hidden" />
+<div class="mb-3"><label asp-for="QuantityChange"></label><input asp-for="QuantityChange" class="form-control" /><span asp-validation-for="QuantityChange" class="field-error"></span><span class="form-hint">Use a positive number to receive stock and a negative number to issue it.</span></div>
+<div class="mb-3"><label asp-for="Reason"></label><select asp-for="Reason" class="form-select"><option>Restock</option><option>Dispensed</option><option>Correction</option><option>Expired or damaged</option></select><span asp-validation-for="Reason" class="field-error"></span></div>
+<div class="mb-3"><label asp-for="Notes"></label><textarea asp-for="Notes" class="form-control" rows="3"></textarea></div><div class="form-actions"><button class="btn btn-primary">Record movement</button><a asp-action="Index" class="btn btn-light">Cancel</a></div></form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

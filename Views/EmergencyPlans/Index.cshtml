@@ -1,0 +1,8 @@
+@model IEnumerable<EmergencyPlan>
+@{ ViewData["Title"] = "Emergency plans"; }
+<div class="page-heading"><div><p class="eyebrow">EMERGENCY READINESS</p><h1>Emergency plans</h1><p class="text-muted">Search by student number; barcode/RFID readers that type into a keyboard field can submit here.</p></div><a asp-action="Create" class="btn btn-primary">Create plan</a></div>
+<form method="get" class="search-bar"><input name="studentNumber" value="@ViewBag.StudentNumber" class="form-control" placeholder="Scan or enter exact student number" autofocus /><button class="btn btn-outline-primary">Find plan</button><a asp-action="Index" class="btn btn-light">Show all</a></form>
+<div class="panel table-responsive"><table class="table align-middle"><thead><tr><th>Student no.</th><th>Student</th><th>Program</th><th>Emergency contact</th><th>Updated</th><th></th></tr></thead><tbody>
+@foreach (var plan in Model) { <tr><td class="mono">@plan.Student.StudentNumber</td><td>@plan.Student.FullName</td><td>@plan.Student.Program</td><td>@plan.EmergencyContact · @plan.ContactPhone</td><td>@plan.UpdatedAt.ToLocalTime().ToString("MMM d, yyyy")</td><td><a asp-action="Details" asp-route-id="@plan.Id" class="btn btn-sm btn-outline-primary">Open</a></td></tr> }
+@if (!Model.Any()) { <tr><td colspan="6" class="empty-state">No emergency plans found.</td></tr> }
+</tbody></table></div>

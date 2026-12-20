@@ -1,0 +1,8 @@
+@model IEnumerable<InventoryRowViewModel>
+@{ ViewData["Title"] = "Clinic inventory"; }
+<div class="page-heading"><div><p class="eyebrow">SUPPLIES & STOCK</p><h1>Clinic inventory</h1><p class="text-muted">Stock on hand is calculated from the movement ledger.</p></div><a asp-action="Create" class="btn btn-primary">Add inventory item</a></div>
+<form method="get" class="search-bar"><input name="q" value="@ViewBag.Query" class="form-control" placeholder="Item, category, supplier" /><button class="btn btn-outline-primary">Search</button></form>
+<div class="panel table-responsive"><table class="table align-middle"><thead><tr><th>Item</th><th>Category</th><th>Supplier</th><th>On hand</th><th>Reorder at</th><th>Unit price</th><th>Status</th><th></th></tr></thead><tbody>
+@foreach (var item in Model) { <tr><td><strong>@item.Name</strong></td><td>@item.Category</td><td>@item.Supplier</td><td>@item.Quantity</td><td>@item.ReorderThreshold</td><td>@item.UnitPrice.ToString("C")</td><td><span class="stock-badge @(item.Quantity <= 0 ? "stock-out" : item.Quantity <= item.ReorderThreshold ? "stock-low" : "stock-ok")">@item.Status</span></td><td><div class="button-row"><a asp-action="Adjust" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Adjust</a><a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Edit</a><form asp-action="Archive" asp-route-id="@item.Id" method="post" onsubmit="return confirm('Archive this inventory item?');"><button class="btn btn-sm btn-outline-danger">Archive</button></form></div></td></tr> }
+@if (!Model.Any()) { <tr><td colspan="8" class="empty-state">No inventory items found.</td></tr> }
+</tbody></table></div>

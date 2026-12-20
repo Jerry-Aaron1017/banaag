@@ -1,0 +1,11 @@
+@model EmergencyPlanFormViewModel
+@{ ViewData["Title"] = Model.Id.HasValue ? "Edit emergency plan" : "New emergency plan"; var editing = Model.Id.HasValue; }
+<div class="page-heading"><div><p class="eyebrow">EMERGENCY READINESS</p><h1>@ViewData["Title"]</h1></div><a asp-action="Index" class="btn btn-light">Back</a></div>
+<form asp-action="@(editing ? "Edit" : "Create")" asp-route-id="@Model.Id" method="post" class="panel form-panel"><div asp-validation-summary="ModelOnly" class="validation-summary"></div><input asp-for="Id" type="hidden" /><div class="form-grid">
+<div class="span-2"><label asp-for="StudentEhrId"></label><select asp-for="StudentEhrId" asp-items="Model.Students" class="form-select"><option value="">Select a student</option></select><span asp-validation-for="StudentEhrId" class="field-error"></span></div>
+<div><label asp-for="EmergencyContact"></label><input asp-for="EmergencyContact" class="form-control" /><span asp-validation-for="EmergencyContact" class="field-error"></span></div><div><label asp-for="ContactPhone"></label><input asp-for="ContactPhone" class="form-control" /><span asp-validation-for="ContactPhone" class="field-error"></span></div>
+<div class="span-2"><label asp-for="Description"></label><textarea asp-for="Description" class="form-control" rows="3"></textarea><span asp-validation-for="Description" class="field-error"></span></div>
+<div class="span-2"><label asp-for="InitialAssessment"></label><textarea asp-for="InitialAssessment" class="form-control" rows="3"></textarea><span asp-validation-for="InitialAssessment" class="field-error"></span></div>
+<div class="span-2"><label asp-for="ResponseInstructions"></label><textarea asp-for="ResponseInstructions" class="form-control" rows="4"></textarea><span asp-validation-for="ResponseInstructions" class="field-error"></span></div>
+</div><div class="form-actions"><button class="btn btn-primary">Save emergency plan</button><a asp-action="Index" class="btn btn-light">Cancel</a></div></form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,9 @@
+@model IEnumerable<AuditLog>
+@{ ViewData["Title"] = "Audit trail"; }
+<div class="page-heading"><div><p class="eyebrow">ADMINISTRATION</p><h1>Audit trail</h1><p class="text-muted">Tracks who changed which record and when; patient data values are intentionally not copied here.</p></div></div>
+<form method="get" class="search-bar"><input name="q" value="@ViewBag.Query" class="form-control" placeholder="User, action, entity, record ID" /><button class="btn btn-outline-primary">Search</button></form>
+<div class="panel table-responsive"><table class="table align-middle"><thead><tr><th>When (UTC)</th><th>User</th><th>Action</th><th>Record type</th><th>Record ID</th></tr></thead><tbody>
+@foreach (var entry in Model) { <tr><td>@entry.OccurredAt.ToString("yyyy-MM-dd HH:mm:ss")</td><td>@entry.ActorName</td><td>@entry.Action</td><td>@entry.EntityName</td><td class="mono">@entry.RecordId</td></tr> }
+@if (!Model.Any()) { <tr><td colspan="5" class="empty-state">No audit entries match the search.</td></tr> }
+</tbody></table></div>
+<div class="d-flex justify-content-between align-items-center"><span class="small text-muted">@ViewBag.Total records · page @ViewBag.Page of @ViewBag.TotalPages</span><div class="button-row"><a asp-action="Index" asp-route-q="@ViewBag.Query" asp-route-page="@(ViewBag.Page - 1)" class="btn btn-sm btn-light" aria-disabled="@(ViewBag.Page <= 1)">Previous</a><a asp-action="Index" asp-route-q="@ViewBag.Query" asp-route-page="@(ViewBag.Page + 1)" class="btn btn-sm btn-light" aria-disabled="@(ViewBag.Page >= ViewBag.TotalPages)">Next</a></div></div>

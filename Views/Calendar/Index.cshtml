@@ -1,0 +1,8 @@
+@model IEnumerable<CalendarEvent>
+@{ ViewData["Title"] = "Calendar & tasks"; }
+<div class="page-heading"><div><p class="eyebrow">SCHEDULING</p><h1>Calendar & tasks</h1><p class="text-muted">@DateTime.Parse(ViewBag.Month + "-01").ToString("MMMM yyyy")</p></div><a asp-action="Create" class="btn btn-primary">Add task</a></div>
+<div class="month-nav"><a asp-action="Index" asp-route-month="@ViewBag.PreviousMonth" class="btn btn-light">← Previous</a><a asp-action="Index" asp-route-month="@DateTime.Today.ToString("yyyy-MM-dd")" class="btn btn-light">This month</a><a asp-action="Index" asp-route-month="@ViewBag.NextMonth" class="btn btn-light">Next →</a></div>
+<div class="panel table-responsive"><table class="table align-middle"><thead><tr><th>Date & time</th><th>Task</th><th>Location</th><th>Status</th><th>Reminder</th><th></th></tr></thead><tbody>
+@foreach (var item in Model) { <tr><td>@item.StartAt.ToString("ddd, MMM d · h:mm tt")<div class="small text-muted">until @item.EndAt.ToString("h:mm tt")</div></td><td><strong>@item.Title</strong><div class="small text-muted">@item.Description</div></td><td>@item.Location</td><td><span class="badge text-bg-light">@item.Status</span></td><td>@(item.RemindAt?.ToString("MMM d, h:mm tt") ?? "—")</td><td><div class="button-row"><a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Edit</a><form asp-action="Delete" asp-route-id="@item.Id" method="post" onsubmit="return confirm('Delete this task?');"><button class="btn btn-sm btn-outline-danger">Delete</button></form></div></td></tr> }
+@if (!Model.Any()) { <tr><td colspan="6" class="empty-state">Nothing scheduled for this month.</td></tr> }
+</tbody></table></div>

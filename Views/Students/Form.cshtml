@@ -1,0 +1,49 @@
+@model StudentFormViewModel
+@{ ViewData["Title"] = Model.Id.HasValue ? "Edit student record" : "New student record"; var editing = Model.Id.HasValue; }
+<div class="page-heading"><div><p class="eyebrow">ELECTRONIC HEALTH RECORD</p><h1>@ViewData["Title"]</h1><p class="text-muted">Fields marked required must be completed.</p></div><a asp-action="Index" class="btn btn-light">Back to records</a></div>
+<form asp-action="@(editing ? "Edit" : "Create")" asp-route-id="@Model.Id" method="post" class="panel form-panel">
+    <div asp-validation-summary="ModelOnly" class="validation-summary"></div><input asp-for="Id" type="hidden" />
+    <h2>Student details</h2><div class="form-grid">
+        <div><label asp-for="StudentNumber"></label><input asp-for="StudentNumber" class="form-control" /><span asp-validation-for="StudentNumber" class="field-error"></span></div>
+        <div><label asp-for="Program"></label><input asp-for="Program" class="form-control" /><span asp-validation-for="Program" class="field-error"></span></div>
+        <div><label asp-for="FirstName"></label><input asp-for="FirstName" class="form-control" /><span asp-validation-for="FirstName" class="field-error"></span></div>
+        <div><label asp-for="MiddleName"></label><input asp-for="MiddleName" class="form-control" /><span asp-validation-for="MiddleName" class="field-error"></span></div>
+        <div><label asp-for="LastName"></label><input asp-for="LastName" class="form-control" /><span asp-validation-for="LastName" class="field-error"></span></div>
+        <div><label asp-for="PhoneNumber"></label><input asp-for="PhoneNumber" class="form-control" /><span asp-validation-for="PhoneNumber" class="field-error"></span></div>
+        <div><label asp-for="DateOfBirth"></label><input asp-for="DateOfBirth" class="form-control" /><span asp-validation-for="DateOfBirth" class="field-error"></span></div>
+        <div><label asp-for="Gender"></label><select asp-for="Gender" class="form-select"><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option><option>Prefer not to say</option></select></div>
+        <div><label asp-for="HeightCm"></label><input asp-for="HeightCm" class="form-control" /><span asp-validation-for="HeightCm" class="field-error"></span></div>
+        <div><label asp-for="WeightKg"></label><input asp-for="WeightKg" class="form-control" /><span asp-validation-for="WeightKg" class="field-error"></span></div>
+        <div><label asp-for="BloodType"></label><input asp-for="BloodType" class="form-control" /></div>
+        <div><label asp-for="BloodPressure"></label><input asp-for="BloodPressure" class="form-control" /></div>
+        <div><label asp-for="GuardianName"></label><input asp-for="GuardianName" class="form-control" /></div>
+        <div><label asp-for="GuardianContact"></label><input asp-for="GuardianContact" class="form-control" /></div>
+        <div class="span-2"><label asp-for="Address"></label><input asp-for="Address" class="form-control" /></div>
+        <div><label asp-for="CurrentMedications"></label><textarea asp-for="CurrentMedications" class="form-control" rows="3"></textarea></div>
+        <div><label asp-for="Allergies"></label><textarea asp-for="Allergies" class="form-control" rows="3"></textarea></div>
+        <div><label asp-for="MedicalHistoryText"></label><textarea asp-for="MedicalHistoryText" class="form-control" rows="4"></textarea><span class="form-hint">One condition per line; optionally append | YYYY-MM-DD.</span><span asp-validation-for="MedicalHistoryText" class="field-error"></span></div>
+        <div><label asp-for="FamilyHistoryText"></label><textarea asp-for="FamilyHistoryText" class="form-control" rows="4"></textarea><span class="form-hint">Example: Mother: diabetes</span><span asp-validation-for="FamilyHistoryText" class="field-error"></span></div>
+    </div>
+    <h2 class="mt-4">Lifestyle and women's health</h2><div class="form-grid">
+        <div class="form-check"><input asp-for="SmokesCigarettes" class="form-check-input" /><label asp-for="SmokesCigarettes" class="form-check-label">Smokes cigarettes</label></div>
+        <div><label asp-for="SticksPerDay"></label><input asp-for="SticksPerDay" class="form-control" /><span asp-validation-for="SticksPerDay" class="field-error"></span></div>
+        <div><label asp-for="YearsSmoked"></label><input asp-for="YearsSmoked" class="form-control" /><span asp-validation-for="YearsSmoked" class="field-error"></span></div>
+        <div class="form-check"><input asp-for="DrinksAlcohol" class="form-check-input" /><label asp-for="DrinksAlcohol" class="form-check-label">Drinks alcohol</label></div>
+        <div><label asp-for="AlcoholFrequency"></label><input asp-for="AlcoholFrequency" class="form-control" /></div>
+        <div><label asp-for="MenstrualStartAge"></label><input asp-for="MenstrualStartAge" class="form-control" /><span asp-validation-for="MenstrualStartAge" class="field-error"></span></div>
+        <div><label asp-for="PeriodsRegular"></label><select asp-for="PeriodsRegular" class="form-select"><option value="">Not recorded</option><option value="true">Yes</option><option value="false">No</option></select></div>
+        <div><label asp-for="IrregularFrequency"></label><input asp-for="IrregularFrequency" class="form-control" /></div>
+        <div><label asp-for="PeriodDurationDays"></label><input asp-for="PeriodDurationDays" class="form-control" /><span asp-validation-for="PeriodDurationDays" class="field-error"></span></div>
+        <div><label asp-for="PregnanciesCount"></label><input asp-for="PregnanciesCount" class="form-control" /><span asp-validation-for="PregnanciesCount" class="field-error"></span></div>
+        <div><label asp-for="LiveChildrenCount"></label><input asp-for="LiveChildrenCount" class="form-control" /><span asp-validation-for="LiveChildrenCount" class="field-error"></span></div>
+        <div><label asp-for="LastDoctorExamDate"></label><input asp-for="LastDoctorExamDate" class="form-control" /><span asp-validation-for="LastDoctorExamDate" class="field-error"></span></div>
+        <div><label asp-for="PhysicianName"></label><input asp-for="PhysicianName" class="form-control" /></div>
+        <div><label asp-for="PrimaryPhysicianName"></label><input asp-for="PrimaryPhysicianName" class="form-control" /></div>
+        <div><label asp-for="PrimaryPhysicianContact"></label><input asp-for="PrimaryPhysicianContact" class="form-control" /><span asp-validation-for="PrimaryPhysicianContact" class="field-error"></span></div>
+    </div>
+    <h2 class="mt-4">Hospitalizations and operations</h2><div class="form-grid">
+        <div><label asp-for="HospitalizationText"></label><textarea asp-for="HospitalizationText" class="form-control" rows="4"></textarea><span class="form-hint">Use reason | year | hospital for each entry.</span><span asp-validation-for="HospitalizationText" class="field-error"></span></div>
+        <div><label asp-for="OperationText"></label><textarea asp-for="OperationText" class="form-control" rows="4"></textarea><span class="form-hint">Use procedure | year | hospital for each entry.</span><span asp-validation-for="OperationText" class="field-error"></span></div>
+    </div><div class="form-actions"><button class="btn btn-primary" type="submit">Save health record</button><a asp-action="Index" class="btn btn-light">Cancel</a></div>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
